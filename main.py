@@ -2,12 +2,20 @@ import os
 import shutil
 from pathlib import Path
 
+
+# Copies the bundled robot-baking-bread PNG to /output/entry.png.
+def write_entry() -> Path:
+    output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    source = Path(__file__).resolve().parent / "entry.png"
+    target = output_dir / "entry.png"
+    shutil.copyfile(source, target)
+    return target
+
+
 def main() -> None:
-    out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    src = Path(__file__).resolve().parent / "entry.png"
-    shutil.copyfile(src, out_dir / "entry.png")
-    print(f"Wrote {out_dir / 'entry.png'}")
+    print(f"Wrote {write_entry()}")
+
 
 if __name__ == "__main__":
     main()
